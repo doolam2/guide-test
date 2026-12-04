@@ -1,0 +1,236 @@
+/* U.mine · 记一笔核心弹窗 — Figma GDJf4YXtldthjnPvnO5Fvd, node 2:161 (보기 전용 파일을 화면으로 보고 옮김) */
+
+:root {
+  --page: #2a2326;
+  --bg: #fff5f7;
+  --sheet: #ffffff;
+  --tint: #fff5f7;
+  --tint-2: #ffecf1;
+  --tint-3: #ffdfe8;
+  --rose: #b2365f;
+  --rose-deep: #972a50;
+  --rose-soft: #f5b6c8;
+  --ink: #3d2f35;
+  --ink-2: #7a6a70;
+  --line: #f3d9e0;
+  --hint: #4b3d43;
+
+  --font: "Mulish", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  background: var(--page);
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+svg { display: block; }
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-top: 182px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(178, 54, 95, 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 预填提示 */
+.hint {
+  position: absolute; left: 50%; top: 205px;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 14px 0 12px;
+  background: var(--hint);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px; line-height: 18px; white-space: nowrap;
+}
+.hint svg { width: 14px; height: 14px; color: #c9a6f0; }
+
+/* 弹窗 */
+.sheet {
+  margin-top: 66px;
+  padding: 10px 16px 16px;
+  background: var(--sheet);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 24px rgba(178, 54, 95, 0.08);
+}
+.grabber { width: 44px; height: 4px; margin: 0 auto 18px; border-radius: 4px; background: var(--rose-soft); }
+
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.segment { display: flex; padding: 4px; background: var(--tint); border-radius: 12px; }
+.seg {
+  height: 34px; padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px; line-height: 20px; color: var(--ink-2);
+  transition: background-color .15s ease, color .15s ease, transform .1s ease;
+}
+.seg.is-active { background: #fff; color: var(--rose); box-shadow: 0 1px 3px rgba(178, 54, 95, 0.12); }
+.seg:active { transform: scale(.96); }
+
+.head-actions { display: flex; align-items: center; gap: 8px; }
+.ai-chip {
+  height: 42px; padding: 0 12px;
+  display: flex; align-items: center; gap: 5px;
+  background: var(--tint-2); color: var(--rose);
+  border-radius: 12px;
+  font-size: 13px; line-height: 18px; white-space: nowrap;
+  transition: transform .1s ease, background-color .15s ease;
+}
+.ai-chip svg { width: 16px; height: 16px; }
+.close {
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--tint); color: var(--ink);
+  border-radius: 50%;
+  transition: transform .1s ease, background-color .15s ease;
+}
+.close svg { width: 16px; height: 16px; }
+.ai-chip:active, .close:active { transform: scale(.94); background: var(--tint-3); }
+
+/* 金额 */
+.amount-card {
+  margin-top: 14px;
+  padding: 12px 18px 14px 14px;
+  min-height: 86px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--tint);
+  border-radius: 16px;
+}
+.currency {
+  flex: none;
+  height: 36px; padding: 0 10px 0 12px;
+  display: flex; align-items: center; gap: 6px;
+  background: #fff; border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px; line-height: 20px; font-weight: 500;
+  transition: transform .1s ease;
+}
+.currency svg { width: 12px; height: 12px; color: var(--ink-2); }
+.currency:active { transform: scale(.96); }
+.amount { min-width: 0; text-align: right; }
+.expr { min-height: 16px; font-size: 11px; line-height: 16px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.total {
+  display: block;
+  font-size: 32px; line-height: 40px; font-weight: 300; letter-spacing: -0.5px;
+  color: var(--rose);
+  white-space: nowrap;
+  transform-origin: right center;
+}
+.total.bump { animation: bump .16s ease-out; }
+@keyframes bump { 0% { transform: scale(1); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* 分类 */
+.cats { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cat {
+  height: 78px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: var(--tint);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 12px; line-height: 16px; color: var(--ink);
+  transition: transform .1s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.cat-icon {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 12px;
+  color: var(--ink);
+  transition: color .15s ease, background-color .15s ease;
+}
+.cat-icon svg { width: 20px; height: 20px; }
+.cat.is-active { border-color: var(--rose); color: var(--rose); }
+.cat.is-active .cat-icon { background: var(--tint-2); color: var(--rose); }
+.cat:active { transform: scale(.95); background: var(--tint-2); }
+.cat-edit .cat-icon { background: var(--tint-2); color: var(--ink-2); }
+
+/* 附加信息 */
+.meta {
+  margin: 12px -16px 0; padding: 0 16px;
+  display: flex; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.meta::-webkit-scrollbar { display: none; }
+.meta-chip {
+  flex: none;
+  height: 32px; padding: 0 10px;
+  display: flex; align-items: center; gap: 5px;
+  background: var(--tint);
+  border-radius: 10px;
+  font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap;
+  transition: transform .1s ease, background-color .15s ease;
+}
+.meta-chip svg { width: 14px; height: 14px; }
+.meta-chip.is-accent svg { color: var(--rose); }
+.meta-chip:active { transform: scale(.95); background: var(--tint-3); }
+
+/* 键盘 */
+.keypad { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.key {
+  position: relative;
+  height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--tint);
+  border-radius: 12px;
+  font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -0.25px;
+  color: var(--ink);
+  user-select: none; -webkit-user-select: none;
+  transition: transform .09s cubic-bezier(.3, .7, .4, 1), background-color .12s ease, box-shadow .12s ease;
+}
+.key svg { width: 24px; height: 24px; }
+.key-fn { background: var(--tint-2); font-size: 15px; letter-spacing: 0; }
+.key-text { font-size: 14px; font-weight: 500; }
+.key-op { font-size: 14px; color: var(--ink-2); }
+.key-save { background: var(--rose); color: #fff; font-size: 16px; font-weight: 500; letter-spacing: .5px; box-shadow: 0 4px 10px rgba(178, 54, 95, 0.28); }
+
+/* 누름 효과: 살짝 눌리고 색이 짙어짐 */
+.key.is-pressed, .key:active { transform: scale(.93); background: var(--tint-3); box-shadow: inset 0 2px 5px rgba(178, 54, 95, 0.16); }
+.key-save.is-pressed, .key-save:active { background: var(--rose-deep); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22); }
+
+/* 누른 자리에서 퍼지는 물결 */
+.ripple {
+  position: absolute;
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: rgba(178, 54, 95, 0.22);
+  pointer-events: none;
+  animation: ripple .42s ease-out forwards;
+}
+.key-save .ripple { background: rgba(255, 255, 255, 0.4); }
+@keyframes ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(14); opacity: 0; } }
+
+/* 저장 알림 */
+.toast {
+  position: absolute; left: 50%; top: 150px;
+  transform: translate(-50%, -8px);
+  height: 34px; padding: 0 16px;
+  display: flex; align-items: center;
+  background: var(--rose); color: #fff;
+  border-radius: 999px;
+  font-size: 13px; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+button:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .key, .cat, .seg, .meta-chip, .ai-chip, .close, .currency { transition: none; }
+  .ripple, .total.bump { animation: none; }
+}
