@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阅读笔记 · 首页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="status-bar" aria-hidden="true">
+    <span class="status-time">9:41</span>
+    <span class="status-icons">
+      <img src="assets/signal.svg" alt="">
+      <img src="assets/wifi.svg" alt="">
+      <span class="battery"><span class="battery-level"></span><span class="battery-cap"></span></span>
+    </span>
+  </div>
+
+  <main class="main">
+
+    <header class="header">
+      <div class="greeting">
+        <p class="tagline">一页之间 · 慢慢生长</p>
+        <h1 class="hello">你好，书友<span class="hello-dot">。</span></h1>
+      </div>
+      <a class="avatar" href="#" aria-label="我的成长">
+        <img src="assets/sprout.svg" alt="">
+      </a>
+    </header>
+
+    <section class="today" aria-label="今日阅读时间">
+      <div class="today-label">
+        <img src="assets/clock.svg" alt="">
+        <span>今日已阅读</span>
+      </div>
+      <div class="today-value">
+        <span class="today-number">32</span>
+        <span class="today-unit">分钟</span>
+        <span class="today-divider">|</span>
+        <span class="today-note">让心慢下来</span>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <span class="section-bar"></span>
+      <h2>正在阅读</h2>
+    </div>
+
+    <article class="reading-card">
+      <div class="reading-top">
+        <a class="book-cover" href="#" aria-label="瓦尔登湖">
+          <span class="cover-title">瓦尔登湖</span>
+          <span class="cover-en">WALDEN</span>
+          <span class="cover-frame"></span>
+          <img class="cover-art" src="assets/cover-landscape.svg" alt="">
+          <span class="cover-author">亨利 · 戴维 · 梭罗</span>
+        </a>
+        <div class="book-info">
+          <p class="book-copy">与自然，久别重逢</p>
+          <h3 class="book-title">瓦尔登湖</h3>
+          <p class="book-author">亨利·戴维·梭罗</p>
+          <p class="progress-text"><span>已读 68%</span><span>186 / 274 页</span></p>
+          <div class="progress" role="progressbar" aria-label="瓦尔登湖阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <a class="continue-button" href="#">
+        <span>继续阅读</span>
+        <img src="assets/chevron-button.svg" alt="">
+      </a>
+    </article>
+
+    <section class="notes">
+      <div class="notes-head">
+        <div class="section-title">
+          <span class="section-bar"></span>
+          <h2>最近笔记</h2>
+        </div>
+        <a class="see-all" href="#">
+          <span>查看全部</span>
+          <img src="assets/chevron-link.svg" alt="">
+        </a>
+      </div>
+
+      <a class="note" href="#">
+        <div class="note-meta">
+          <span class="note-book"><img src="assets/note.svg" alt="">瓦尔登湖</span>
+          <span class="note-date">今天</span>
+        </div>
+        <p class="note-quote">我步入丛林，因为我希望生活得有意义。</p>
+      </a>
+
+      <a class="note" href="#">
+        <div class="note-meta">
+          <span class="note-book"><img src="assets/note.svg" alt="">小王子</span>
+          <span class="note-date">昨天</span>
+        </div>
+        <p class="note-quote">只有用心才能看得清。实质性的东西，用眼睛是看不见的。</p>
+      </a>
+
+      <a class="note" href="#">
+        <div class="note-meta">
+          <span class="note-book"><img src="assets/note.svg" alt="">也许你该找个人聊聊</span>
+          <span class="note-date">12月2日</span>
+        </div>
+        <p class="note-quote">我们无法改变的事情，最终改变了我们。</p>
+      </a>
+    </section>
+
+  </main>
+
+  <nav class="tab-bar" aria-label="底部导航">
+    <div class="tabs">
+      <a class="tab is-active" href="#" aria-current="page"><img src="assets/nav-home.svg" alt=""><span>首页</span></a>
+      <a class="tab" href="#"><img src="assets/nav-shelf.svg" alt=""><span>书架</span></a>
+      <a class="tab" href="#"><img src="assets/nav-notes.svg" alt=""><span>笔记</span></a>
+      <a class="tab" href="#"><img src="assets/nav-me.svg" alt=""><span>我的</span></a>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </nav>
+
+</div>
+</body>
+</html>
